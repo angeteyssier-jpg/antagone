@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12305c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Antagone"><link rel="icon" href="antagone-192.png"><link rel="apple-touch-icon" href="antagone-180.png"><title>Antagone, combat de canne loyal</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#12305c;color:#fff;font-family:system-ui,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:4px}
+header{display:flex;gap:5px;align-items:center;flex-shrink:0}header b{flex:1;font-family:Georgia,serif;letter-spacing:2px;font-size:19px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;min-height:38px;padding:4px 11px;background:#ffffff26;color:#fff}button.on{background:#ffd54f;color:#222}
+#j{display:flex;gap:4px;margin:5px 0;flex-shrink:0}.j{flex:1 1 0;min-width:0;background:#0004;border-radius:9px;padding:3px 5px;text-align:center;font-size:12.5px;line-height:1.3;border:2px solid transparent}.j.t{border-color:#ffd54f}.j i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff;margin-right:3px}.j big{font-size:19px;font-weight:800}
+#p{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}#p svg{max-width:100%;max-height:100%;width:100%;height:100%}
+#m{flex-shrink:0;min-height:40px;font-size:14px;line-height:1.25;text-align:center;display:flex;align-items:center;justify-content:center;padding:2px 4px}
+#c{flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-bottom:4px}
+.k{background:#fffdf6;border-radius:9px;color:#222;padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:0 1px 4px #0008;border:3px solid transparent}.k.on{border-color:#ffd54f;transform:translateY(-4px)}
+.k span{display:block;width:100%;color:#fff;font-size:12px;letter-spacing:.5px;padding:2px 0;text-align:center}.k div{flex:1;display:flex;align-items:center;justify-content:center;position:relative;height:62px;width:100%}.k svg{height:60px}.k b{font-weight:700;font-size:min(12px,2.85vw);letter-spacing:-.3px;white-space:nowrap;line-height:1.1;padding:0 1px 4px;text-align:center;width:100%}.k em{position:absolute;right:4px;top:3px;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-size:14px;line-height:22px;text-align:center;font-weight:800}
+.a span,.a em{background:#d63a1e}.d span,.d em{background:#0f8a45}.x span,.x em{background:#1b2433}
+
+header b{line-height:1.05}header b small{display:block;font-family:system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2px;opacity:.9;white-space:nowrap}.sti{text-align:center;font-size:17px;font-weight:700;color:#d63a1e;margin-top:-4px!important}
+.j i{margin-right:3px}.j u,.bo u{display:inline-block;width:9px;height:13px;background:#ff3b2f;border:1px solid #fff;border-radius:2px;margin-right:2px;vertical-align:-1px}.j s{display:inline-block;width:10px;height:14px;background:#fffdf6;border-radius:2px;margin-left:4px;vertical-align:-2px}.j .no{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.corps{margin-right:20px}.fixe{pointer-events:none}.pion{transition:transform .45s ease-in-out;cursor:pointer}.hal{fill:none}.pion.actif .hal{fill:none;stroke:#ffd54f;stroke-width:2.200}.pion.cible .hal{fill:#ff3d00;stroke:#ff3d00;stroke-width:3}#p polygon[data-q]{cursor:pointer}
+#m{min-height:58px;height:58px;gap:8px;overflow-y:auto}#m.err{color:#ffe082}#m .mi{width:66px;flex:0 0 66px;height:56px}#m .mi div{height:26px}#m .mi svg{height:26px}#m .mi .corps{margin-right:14px}#m .mi em{width:16px;height:16px;line-height:16px;font-size:11px;right:3px;top:1px}#m .mi span{font-size:9px;padding:0}#m .mi b{font-size:9.500px;padding:0 0 2px}.pa{color:#ffd54f;letter-spacing:1px;white-space:nowrap}
+#a{flex-shrink:0;height:48px;display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:6px}#a button{min-width:120px;min-height:44px;font-size:15px;line-height:1.1;background:#ffffff2e}#a small{display:block;font-size:11px;font-weight:600;opacity:.85}#a .go,.bs .go{background:#ffd54f;color:#222}#a .att{background:#d63a1e}#a .def{background:#0f8a45}
+.k{cursor:pointer}.k:disabled{color:#222;cursor:default}.gris{opacity:.55}#c{grid-auto-rows:1fr}.vide{background:none;border:2px dashed #ffffff2b;box-shadow:none;cursor:default}.neuf{border-color:#4fc3f7}.k.on{border-color:#ffd54f}
+#f{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:8px;z-index:5}#f.v{display:flex}.bo{background:#fffdf6;color:#222;border-radius:14px;padding:12px 14px;max-width:520px;width:100%;max-height:100%;overflow:auto;font-size:14.500px;line-height:1.4}.bo h2{margin:2px 0 6px;color:#1d4f9e;font-size:20px;text-align:center}.bo h2.ti{font-family:Georgia,serif;letter-spacing:4px;font-size:28px}.bo h3{margin:12px 0 3px;font-size:15.500px;color:#1d4f9e}.bo p{margin:4px 0}.bo ul,.bo ol{margin:4px 0;padding-left:20px}.bo table{margin:8px auto;border-collapse:collapse}.bo td{padding:4px 9px}.bo td i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.bo tr.ga{background:#ffe99a}.di td{border:1px solid #bbb;padding:2px 7px;font-size:13px}.tr{font-size:44px;text-align:center;line-height:1.1}
+.bs{position:sticky;bottom:-12px;background:#fffdf6;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:9px 0 12px;margin-bottom:-12px}.bs button,.re button{background:#e3e6ea;color:#222}.re{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;flex-wrap:wrap}.re div{display:flex;gap:5px}.re button.on{background:#1d4f9e;color:#fff}.re input{font:inherit;width:130px;padding:7px;border:1px solid #aaa;border-radius:8px}.lo{border-bottom:1px solid #ddd;padding-bottom:3px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}.g .k{width:100%;border-color:#cfd5de}.g .n{text-align:center;font-weight:800;font-size:13px}.g .k b{font-size:11px}
+@media(max-height:620px){.j{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;padding:1px 3px;font-size:12px}.j big{font-size:16px}.k span{font-size:11px;padding:1px 0}.k b{font-size:min(11px,3vw);padding-bottom:2px}#j{margin:3px 0}.k div{height:44px}.k svg{height:42px}#m{font-size:12.800px;min-height:52px;height:52px}#m .mi{height:51px}#m .mi div,#m .mi svg{height:23px}#a{height:42px;margin-bottom:4px}#a button{min-height:39px;font-size:14px}button{min-height:34px}}
+@media(min-width:560px) and (max-height:500px){#app{max-width:none;display:grid;grid-template-columns:1fr 300px;grid-template-rows:auto auto minmax(52px,1fr) auto auto;column-gap:6px}header{grid-column:1/3}#p{grid-row:2/6;grid-column:1}#j,#m,#a,#c{grid-column:2}#m{height:auto!important}#a{height:auto;min-height:36px;margin-bottom:3px}#a button{min-height:34px;font-size:13px}.k b{font-size:9.300px!important;padding-bottom:1px}#c{gap:3px}#c .k div{height:28px}#c .k svg{height:27px}#c .k span{font-size:10px;padding:0}#m{min-height:0!important}header button{min-height:28px}.j{line-height:1.12;gap:1px 5px}.j big{font-size:14px}#c .k.vide{min-height:46px}@media(max-height:345px){#c .k div{height:22px}#c .k svg{height:21px}#c .k.vide{min-height:40px}#m .mi b{font-size:8.800px!important}#m{font-size:12px}}#app{padding:2px 4px}#c .k div{height:34px}#c .k svg{height:33px}.k b{font-size:10.2px}}
+</style></head><body><div id="app"><header><b>ANTAGONE<small>Combat de canne loyal</small></b><button id="b0" title="Menu et réglages">☰</button><button id="b1" title="Où en est-on">ℹ️</button><button id="b2" title="Conseil">💡</button><button id="b3" title="Règles">?</button></header><div id="j"></div><div id="p"></div><div id="m"></div><div id="a"></div><div id="c"></div></div><div id="f"></div>
+<script>
+// ANTAGONE : les règles et les ordinateurs (préfixe an / AN), sans aucun affichage
+const AN_K = [['a', 'Jambe gauche', 1, 4, 'jg'], ['a', 'Jambe droite', 1, 4, 'jd'], ['a', 'Flanc gauche', 1, 4, 'fg'], ['a', 'Flanc droit', 1, 4, 'fd'], ['a', 'Profil gauche', 1, 5, 'pg'], ['a', 'Profil droit', 1, 5, 'pd'], ['a', 'Dessus tête', 1, 2, 'dt'], ['a', 'Dessus tête', 2, 3, 'dt'], ['d', 'Jambe gauche', 'P', 1, 'jg'], ['d', 'Jambe droite', 'P', 1, 'jd'], ['d', 'Flanc gauche', 'P', 2, 'fg'], ['d', 'Flanc droit', 'P', 2, 'fd'], ['d', 'Profil gauche', 'P', 2, 'pg'], ['d', 'Profil droit', 'P', 2, 'pd'], ['d', 'Dessus tête', 'P', 2, 'dt'], ['d', 'Esquive', 'E', 5, 'E'], ['d', 'Recul', 'R', 4, 'R'], ['x', 'Pousser', 'X', 3, 'X']];
+const AN_TY = AN_K.flatMap((k, i) => Array(k[3]).fill(i)), AN_ESQ = 15, AN_REC = 16, AN_POU = 17;                              // la carte n° i (0 à 54) est de la sorte AN_TY[i]
+const AN_DEP = { 2: [[-1, 0], [1, 0]], 3: [[-1, 1], [0, -1], [1, 0]], 4: [[-1, 2], [-2, 0], [1, -2], [2, 0]] };
+const AN_PA1 = { 2: [3, 5], 3: [3, 4, 5], 4: [2, 3, 4, 5] }, AN_PIO = [0, 4, 3, 2, 1, 1, 1], AN_MAX = 8;
+const AN_DIR = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+const anD = p => Math.max(Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[0] + p[1])), anEc = (a, b) => anD([a[0] - b[0], a[1] - b[1]]), anEg = (a, b) => a[0] === b[0] && a[1] === b[1];
+const anZone = p => (anD(p) < 4 ? 'aire' : anD(p) < 6 ? 'zone' : 'dehors');
+const anAtt = c => AN_K[AN_TY[c]][0] === 'a', anVal = c => AN_K[AN_TY[c]][2], anPart = c => AN_K[AN_TY[c]][4], anOcc = (S, p) => S.pos.some(x => anEg(x, p));
+function anMelange(t, rnd) { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
+function anNouvelle(O, rnd = Math.random) {
+    const n = O.n, S = { n, but: O.but || 12, pos: AN_DEP[n].map(p => p.slice()), h: [], pts: Array(n).fill(0), av: Array(n).fill(0), pio: anMelange([...Array(55).keys()], rnd), def: [], p: 0, pa: 0, pa0: 0, ph: 'act', rang: 0, tour: 1, ech: null, fini: false, w: -1, des: [] };
+    for (let i = 0; i < n; i++) S.h.push(S.pio.splice(-2));
+    let q = [...Array(n).keys()]; while (q.length > 1) { const v = q.map(() => 1 + Math.floor(rnd() * 6)), m = Math.min(...v); S.des.push(q.map((j, k) => [j, v[k]])); q = q.filter((_, k) => v[k] === m); }   // le plus petit dé commence
+    S.p = q[0]; S.pa = S.pa0 = AN_PA1[n][0]; return S;
+}
+const anQui = S => (S.ph === 'def' ? S.ech.d : S.ph === 'rip' ? S.ech.a : S.p);
+function anPioche(S, j, k, rnd) { let n = 0; while (n < k && S.h[j].length < AN_MAX) { if (!S.pio.length) { if (!S.def.length) break; S.pio = anMelange(S.def.splice(0), rnd); } S.h[j].push(S.pio.pop()); n++; } return n; }
+function anPenal(S, j, ev) { if (S.av[j] < 2) { S.av[j]++; ev.push({ e: 'avert', j, n: S.av[j] }); } else { const x = S.pts[j]; S.pts[j] = Math.max(0, x - 1); ev.push({ e: 'perd', j, n: x - S.pts[j] }); } }
+function anGagne(S, ev) { for (let j = 0; j < S.n; j++) if (S.pts[j] >= S.but && S.pts.every((x, k) => k === j || S.pts[j] - x >= 2)) { S.fini = true; S.w = j; ev.push({ e: 'fin', j }); return true; } return false; }
+const anDerr = (a, d) => [2 * d[0] - a[0], 2 * d[1] - a[1]];                                                                      // la case derrière, en ligne droite
+const anPeutPousser = (S, a, d) => anEc(S.pos[a], S.pos[d]) === 1 && !anOcc(S, anDerr(S.pos[a], S.pos[d]));
+const anEsqs = (S, a, d) => AN_DIR.map(v => [S.pos[d][0] + v[0], S.pos[d][1] + v[1]]).filter(p => anEc(p, S.pos[a]) === 1 && anZone(p) !== 'dehors' && !anOcc(S, p));
+const anRec = (S, a, d) => { const p = anDerr(S.pos[a], S.pos[d]); return anZone(p) !== 'dehors' && !anOcc(S, p) ? p : null; };
+function anCoups(S) {                                                                                                               // tout ce qui est permis maintenant
+    const j = anQui(S), H = S.h[j], L = []; if (S.fini) return L;
+    if (S.ph === 'jet') return [{ t: 'de' }];
+    if (S.ph === 'act') {
+        AN_DIR.forEach(v => { const p = [S.pos[j][0] + v[0], S.pos[j][1] + v[1]]; if (anZone(p) !== 'dehors' && !anOcc(S, p)) L.push({ t: 'va', to: p }); });
+        for (let d = 0; d < S.n; d++) if (d !== j && anEc(S.pos[j], S.pos[d]) === 1) { if (anZone(S.pos[j]) === 'aire') H.forEach(c => { if (anAtt(c)) L.push({ t: 'att', c, d }); }); if (anPeutPousser(S, j, d)) { if (S.pa >= 2) L.push({ t: 'pousse', d, c: -1 }); H.forEach(c => { if (AN_TY[c] === AN_POU) L.push({ t: 'pousse', d, c }); }); } }
+        if (H.length < AN_MAX && S.pio.length + S.def.length) L.push({ t: 'pioche' }); if (!L.length) L.push({ t: 'passe' }); return L;
+    }
+    if (S.ph === 'def') { const a = S.ech.a, r = anRec(S, a, j), E = anEsqs(S, a, j); H.forEach(c => { if (AN_K[AN_TY[c]][2] === 'P' && anPart(c) === anPart(S.ech.c)) L.push({ t: 'pare', c }); else if (AN_TY[c] === AN_ESQ) E.forEach(to => L.push({ t: 'esq', c, to })); else if (AN_TY[c] === AN_REC && r) L.push({ t: 'rec', c, to: r }); }); L.push({ t: 'prend' }); return L; }
+    H.forEach(c => { if (anAtt(c)) L.push({ t: 'rip', c }); }); L.push({ t: 'non' }); return L;                                    // 'rip' n'existe que hors de la zone
+}
+const anMeme = (x, y) => x.t === y.t && (x.c === undefined || x.c === y.c) && (x.d === undefined || x.d === y.d) && (!x.to || anEg(x.to, y.to));
+function anJoue(S, x, rnd = Math.random) {                                                                                          // joue x, rend la liste de ce qui s'est passé (ou null si c'est interdit)
+    const ev = [], j = anQui(S), jette = c => { S.h[j].splice(S.h[j].indexOf(c), 1); S.def.push(c); };
+    if (x.t === 'jette') { if (S.ph !== 'jet' || S.fini || !x.cs.length || !x.cs.every(c => S.h[j].includes(c))) return null; x.cs.forEach(jette); return [{ e: 'jette', j, cs: x.cs }]; }
+    if (!anCoups(S).some(y => anMeme(x, y))) return null;
+    let paye = false;                                                                                                               // entré en zone sur le dernier point : déjà puni, il n'a pas pu revenir
+    const entre = (k, av) => { if (av === 'aire' && anZone(S.pos[k]) === 'zone') { anPenal(S, k, ev); if (k === S.p && S.pa <= 0) paye = true; } };                 // le défenseur qui pénètre en zone
+    if (x.t === 'de') { const v = 1 + Math.floor(rnd() * 6); S.pa = S.pa0 = v; ev.push({ e: 'de', j, v, n: anPioche(S, j, AN_PIO[v], rnd) }); S.ph = 'act'; }
+    else if (x.t === 'va') { S.pos[j] = x.to.slice(); S.pa--; ev.push({ e: 'va', j }); }
+    else if (x.t === 'pioche') { anPioche(S, j, 1, rnd); S.pa--; ev.push({ e: 'pioche', j }); }
+    else if (x.t === 'passe') { S.pa = 0; ev.push({ e: 'passe', j }); }
+    else if (x.t === 'pousse') {
+        const d = x.d, a0 = anZone(S.pos[d]), p = anDerr(S.pos[j], S.pos[d]); S.pa -= x.c >= 0 ? 1 : 2; if (x.c >= 0) jette(x.c); S.pos[j] = S.pos[d]; S.pos[d] = p; ev.push({ e: 'pousse', j, d, c: x.c });
+        if (anZone(p) === 'dehors') { ev.push({ e: 'dehors', j, d }); anPenal(S, d, ev); anPenal(S, d, ev); ev.push({ e: 'deux', j, n: anPioche(S, j, 2, rnd) }); S.pos = AN_DEP[S.n].map(q => q.slice()); } else entre(d, a0);
+    }
+    else if (x.t === 'att' || x.t === 'rip') { const d = x.t === 'att' ? x.d : S.ech.d; if (x.t === 'att') S.pa--; jette(x.c); S.ech = { a: j, d, c: x.c, n: x.t === 'rip' ? S.ech.n + 1 : 0 }; S.ph = 'def'; ev.push({ e: x.t, j, d, c: x.c }); }
+    else if (x.t === 'prend') { const a = S.ech.a, v = anVal(S.ech.c); S.pts[a] += v; ev.push({ e: 'touche', j: a, d: j, v, c: S.ech.c }); S.ph = 'act'; S.ech = null; }
+    else if (x.t === 'pare') { const a = S.ech.a; jette(x.c); ev.push({ e: 'pare', j, d: a, c: x.c }); if (anZone(S.pos[j]) === 'aire' && S.h[j].some(anAtt)) { S.ech = { a: j, d: a, c: -1, n: S.ech.n }; S.ph = 'rip'; } else { S.ph = 'act'; S.ech = null; } }
+    else if (x.t === 'esq' || x.t === 'rec') { const a0 = anZone(S.pos[j]), a = S.ech.a; jette(x.c); S.pos[j] = x.to.slice(); ev.push({ e: x.t, j, d: a, c: x.c }); entre(j, a0); S.ph = 'act'; S.ech = null; }
+    else if (x.t === 'non') { ev.push({ e: 'non', j, d: S.ech.d }); S.ph = 'act'; S.ech = null; }
+    if (anGagne(S, ev)) return ev;
+    if (S.ph === 'act' && S.pa <= 0) {                                                                                              // fin du tour
+        if (anZone(S.pos[S.p]) === 'zone' && !paye) { ev.push({ e: 'reste', j: S.p }); anPenal(S, S.p, ev); if (anGagne(S, ev)) return ev; }
+        S.p = (S.p + 1) % S.n; S.rang++; S.tour = 1 + Math.floor(S.rang / S.n); if (S.rang < S.n) { S.pa = S.pa0 = AN_PA1[S.n][S.rang]; S.ph = 'act'; } else { S.pa = S.pa0 = 0; S.ph = 'jet'; } ev.push({ e: 'tour', j: S.p });
+    }
+    return ev;
+}
+
+// --- Les ordinateurs : ils ne connaissent que leur main, la défausse (visible) et le nombre de cartes de chacun ---
+const AN_W = { a: .15, p: .35, e: .55, x: .12, pioche: .42, plein: .2, use: .35, centre: .03, bord: .12, rip: .5 };
+const anPrix = (c, W = AN_W) => (anAtt(c) ? W.a + (anVal(c) - 1) * .25 : AN_TY[c] === AN_POU ? W.x : AN_K[AN_TY[c]][2] === 'P' ? W.p : W.e);
+function anCache(S, me) { const vu = new Set(S.def.concat(S.h[me])), L = []; for (let c = 0; c < 55; c++) if (!vu.has(c)) L.push(c); return L; }
+function anChance(N, m, k) { let q = 1; for (let i = 0; i < k; i++) q *= Math.max(0, N - m - i) / Math.max(1, N - i); return 1 - q; }          // avoir au moins une des m cartes utiles parmi k
+function anCoutPen(S, j) { return S.av[j] === 0 ? .35 : S.av[j] === 1 ? .6 : S.pts[j] > 0 ? 1 : .05; }
+function anDefend(S, cache, me, d, c, pos) {                                                                                       // la chance que d arrête la carte c, et celle qu'il la pare
+    const k = S.h[d].length, P = S.pos; S.pos = pos; const r = anRec(S, me, d), e = anEsqs(S, me, d).length; S.pos = P; const par = cache.filter(x => AN_K[AN_TY[x]][2] === 'P' && anPart(x) === anPart(c)).length, aut = cache.filter(x => (r && AN_TY[x] === AN_REC) || (e && AN_TY[x] === AN_ESQ)).length;
+    return [anChance(cache.length, par + aut, k), anChance(cache.length, par, k)];
+}
+function anValeurAtt(S, cache, me, d, c, pos, W, reste) {
+    const [p, pp] = anDefend(S, cache, me, d, c, pos), v = anVal(c), k = S.h[d].length, mesDef = reste.filter(x => AN_K[AN_TY[x]][0] === 'd').length; let g = (1 - p) * v * (S.pts[me] + v >= S.but ? 1.6 : 1) + p * W.use;
+    if (anZone(pos[d]) === 'aire' && k > 1) g -= pp * W.rip * (mesDef >= 3 ? .35 : mesDef ? .6 : .95); return g - anPrix(c, W);
+}
+function anPlan(S, me, W = AN_W) {                                                                                                  // cherche la meilleure suite d'actions avec les points qui restent
+    const cache = anCache(S, me), H = S.h[me], memo = new Map(), dep = AN_DEP[S.n], AT = H.filter(anAtt), PO = H.filter(c => AN_TY[c] === AN_POU);
+    const fin = pos => { const m = anD(pos[me]); if (m > 3) return -anCoutPen(S, me) - .25 - .05 * m; return -W.centre * m - (m === 3 && pos.some((p, k) => k !== me && anD(p) < 3 && anEc(p, pos[me]) < 4) ? W.bord : 0); };
+    const cherche = (pos, pa, uses, np, nc, pen) => {
+        if (pa <= 0) return [fin(pos), null]; const key = pos.join('|') + '/' + pa + '/' + uses.join() + '/' + np + '/' + nc + '/' + pen; const z = memo.get(key); if (z) return z; let best = [-99, null]; const voit = (v, x) => { if (v > best[0]) best = [v, x]; }, p = pos[me];
+        const occ = q => pos.some(x => anEg(x, q)), ad = pos.map((q, k) => (k !== me && anEc(p, q) === 1 ? k : -1)).filter(k => k >= 0), nb = H.length - uses.length - np + nc;
+        if (nb < AN_MAX) voit((nb < 6 ? W.pioche : W.plein) + cherche(pos, pa - 1, uses, np, nc + 1, pen)[0], { t: 'pioche' });
+        if (memo.size < 6000) for (const v of AN_DIR) { const q = [p[0] + v[0], p[1] + v[1]]; if (anD(q) > 5 || occ(q)) continue; const pp = pos.slice(); pp[me] = q; voit(cherche(pp, pa - 1, uses, np, nc, pen)[0] - .01, { t: 'va', to: q }); }
+        for (const d of ad) {
+            if (anD(p) < 4) { let b = null; const vus = new Set(), rest = H.filter(c => !uses.includes(c)); for (const c of AT) { if (uses.includes(c) || vus.has(AN_TY[c])) continue; vus.add(AN_TY[c]); const g = anValeurAtt(S, cache, me, d, c, pos, W, rest); if (!b || g > b[0]) b = [g, c]; } if (b) voit(b[0] + cherche(pos, pa - 1, uses.concat(b[1]).sort((x, y) => x - y), np, nc, pen)[0], { t: 'att', c: b[1], d }); }
+            const der = anDerr(p, pos[d]); if (!occ(der)) for (const avec of [true, false]) { if (avec ? np >= PO.length : pa < 2) continue; let pp = pos.slice(), g = avec ? -W.x : 0, pe = pen; pp[me] = pos[d]; pp[d] = der; const cp = anCoutPen(S, d); if (anD(der) > 5) { g += cp * 1.5 + .5 + (S.av[d] < 2 ? .4 : 0); pp = dep; } else if (anD(der) > 3 && anD(pos[d]) < 4) { g += cp; } voit(g + cherche(pp, pa - (avec ? 1 : 2), uses, np + (avec ? 1 : 0), nc, pe)[0], { t: 'pousse', d, c: avec ? PO[np] : -1 }); }
+        }
+        if (!best[1]) best = [fin(pos), { t: 'passe' }]; memo.set(key, best); return best;
+    };
+    return cherche(S.pos.map(p => p.slice()), S.pa, [], 0, 0, 0)[1];
+}
+function anAi(S, niv = 2, rnd = Math.random, W = AN_W) {
+    const j = anQui(S), L = anCoups(S), H = S.h[j];
+    if (S.ph === 'jet') { if (H.length >= AN_MAX) { const T = H.slice().sort((a, b) => anPrix(a, W) - anPrix(b, W) || H.filter(c => AN_TY[c] === AN_TY[b]).length - H.filter(c => AN_TY[c] === AN_TY[a]).length); return { t: 'jette', cs: [T[0]] }; } return { t: 'de' }; }
+    if (S.ph === 'act') { if (niv === 1 && rnd() < .45) return L[Math.floor(rnd() * L.length)]; const x = anPlan(S, j, W); return L.find(y => anMeme(x, y)) || L[0]; }
+    if (S.ph === 'def') {
+        if (niv === 1 && rnd() < .3) return L[L.length - 1]; const v = anVal(S.ech.c), perdu = v * (S.pts[S.ech.a] + v >= S.but ? 2 : 1); let b = [-perdu, L[L.length - 1]];
+        L.forEach(x => { if (x.t === 'prend') return; let g = -anPrix(x.c, W); if (x.t === 'pare') g += H.some(anAtt) && anZone(S.pos[j]) === 'aire' ? .3 : 0; else { g -= W.centre * anD(x.to); if (anD(x.to) > 3) g -= anD(S.pos[j]) < 4 ? anCoutPen(S, j) + .15 : 0; } if (g > b[0]) b = [g, x]; }); return b[1];
+    }
+    const cache = anCache(S, j); let b = [0, { t: 'non' }]; L.forEach(x => { if (x.t === 'rip') { const g = anValeurAtt(S, cache, j, S.ech.d, x.c, S.pos, W, H) + .12; if (g > b[0]) b = [g, x]; } }); return b[1];
+}
+// --- L'écran ---
+const $ = i => document.getElementById(i), T = window.AN_TEST || null, COUL = ['#d3222a', '#1b9a4b', '#e08a00', '#8a3fc0'];
+const lit = (k, d) => { try { return JSON.parse(localStorage.getItem('antagone_' + k)) || d; } catch (e) { return d; } }, ecrit = (k, v) => { try { localStorage.setItem('antagone_' + k, JSON.stringify(v)); } catch (e) { } };
+let O = Object.assign({ n: 2, but: 12, niv: 2, vit: 2, nom: '' }, lit('reglages', {})), S = null, gen = 0, busy = true, sel = {}, neuf = [], jeu = null, suite = '', log = [], ok = null;
+const graine = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, rnd = T && T.seed !== undefined ? graine(T.seed) : Math.random;
+const V = () => (T && T.vite ? 0 : [2600, 1800, 1100][O.vit - 1]), dors = t => new Promise(r => setTimeout(r, T && T.vite ? 0 : t));
+const nom = j => (j ? 'Ordi ' + j : O.nom || 'Toi'), sorte = c => AN_K[AN_TY[c]], quoi = c => sorte(c)[1].toLowerCase(), ton = c => (/^(Flanc|Profil)/.test(sorte(c)[1]) ? 'au ' : /^Jambe/.test(sorte(c)[1]) ? 'à la ' : '') + (anPart(c) === 'dt' ? 'au-dessus de la tête' : quoi(c)), pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : '');
+const hx = (x, y, r) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 3 * i + Math.PI / 6; return (x + r * Math.cos(a)).toFixed(1) + ',' + (y + r * Math.sin(a)).toFixed(1); }).join(' '), XY = ([q, r]) => [10 * Math.sqrt(3) * (q + r / 2), 15 * r];
+const mini = L => `<svg viewBox="0 0 100 60">${L}</svg>`, pion = (x, y, c) => `<circle cx="${x}" cy="${y}" r="9.500" fill="${c}" stroke="#222" stroke-width="1.500"/>`, mh = (x, y) => `<polygon points="${hx(x, y, 15)}" fill="#e9eef5" stroke="#8b98ab" stroke-width="1.300"/>`, fl = d => `<path d="${d}" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>`;
+function des(k) {
+    const z = k[4], C = k[0] === 'a' ? '#d63a1e' : '#0f8a45';
+    if (z === 'E') return mini(mh(24, 38) + mh(50, 38) + mh(63, 15.5) + pion(24, 38, '#c9ced6') + pion(63, 15.5, C) + fl('M50 38L56 28M56 28l-5 2M56 28l1 5.500'));
+    if (z === 'R') return mini(mh(18, 30) + mh(44, 30) + mh(70, 30) + pion(18, 30, '#c9ced6') + pion(70, 30, C) + fl('M42 30H57M57 30l-5-4M57 30l-5 4'));
+    if (z === 'X') return mini(mh(18, 30) + mh(44, 30) + mh(70, 30) + pion(44, 30, '#1b2433') + pion(70, 30, '#c9ced6') + fl('M12 30H31M31 30l-5-4M31 30l-5 4'));
+    const g = (id, s) => `<g fill="${id === z ? C : '#cfd5de'}" stroke="${id === z ? '#111' : '#9aa5b5'}" stroke-width="1.200">${s}</g>`;                       // le tireur vu de dos : sa gauche est à gauche
+    return `<svg viewBox="4 0 72 92" class="corps"><path d="M22 34L8 52M58 34L72 52" stroke="#cfd5de" stroke-width="7" stroke-linecap="round"/>${g('jg', '<path d="M26 58H39V89H28z"/>')}${g('jd', '<path d="M54 58H41V89H52z"/>')}${g('fg', '<path d="M39 28V56H26L22 33Q26 28 39 28z"/>')}${g('fd', '<path d="M41 28V56H54L58 33Q54 28 41 28z"/>')}${g('pg', '<path d="M39 10V26Q28 24 28 15Q28 11 30 10z"/>')}${g('pd', '<path d="M41 10V26Q52 24 52 15Q52 11 50 10z"/>')}${g('dt', '<path d="M30 9Q32 1 40 1Q48 1 50 9z"/>')}</svg>`;
+}
+const titre = k => ({ E: 'ESQUIVE', R: 'RECUL', X: 'POUSSER' })[k[4]] || (k[0] === 'a' ? 'ATTAQUE' : 'PARADE'), bas = k => ({ E: 'autour de lui', R: 'tout droit', X: 'il recule' })[k[4]] || k[1];
+const carte = (k, plus = '', cls = '') => `<button class="k ${k[0]} ${cls}" ${plus}><span>${titre(k)}</span><div>${des(k)}${k[4].length > 1 ? `<em>${k[2]}</em>` : ''}</div><b>${bas(k)}</b></button>`;
+
+function plateau() {
+    const o = ['<circle r="113" fill="#1d4f9e" stroke="#0a1c3a" stroke-width="3"/>']; for (let q = -6; q <= 6; q++) for (let r = -6; r <= 6; r++) { const d = anD([q, r]); if (d > 6) continue; o.push(`<polygon data-q="${q}" data-r="${r}" points="${hx(...XY([q, r]), 10)}" fill="${d < 4 ? '#e4e5e1' : d < 6 ? '#a9c8da' : '#1d4f9e'}" stroke="${d < 6 ? '#fff' : '#9dbce6'}" stroke-width=".8"/>`); }
+    $('p').innerHTML = `<svg viewBox="-115 -115 230 230">${o.join('')}<g class="fixe"><circle r="58" fill="none" stroke="#f08a1c" stroke-width="1.400"/><circle r="92.500" fill="none" stroke="#f08a1c" stroke-width="1.400"/><circle r="1.800" fill="#111"/></g><g id="marques" class="fixe"></g>${S.pos.map((_, i) => `<g class="pion" id="pi${i}" data-j="${i}"><circle class="hal" r="10.500"/><circle r="8.200" fill="${COUL[i]}" stroke="#fff" stroke-width="1.500"/><text y="2.900" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${i || (O.nom ? O.nom[0].toUpperCase() : 'T')}</text></g>`).join('')}</svg>`;
+}
+const moi = () => S && !S.fini && !busy && anQui(S) === 0, coups = () => (moi() ? anCoups(S) : []), voisins = () => S.pos.map((p, d) => (d && anEc(p, S.pos[0]) === 1 ? d : -1)).filter(d => d > 0);
+function msg(t, k = null, err = false) { $('m').className = err ? 'err' : ''; $('m').innerHTML = (k !== null && k >= 0 ? carte(sorte(k), 'disabled', 'mi') : '') + `<div>${t}</div>`; }
+function rendu() {
+    if (!S) return; const L = coups(), q = S.fini ? S.w : anQui(S), act = S.ph === 'act' && moi();
+    $('j').innerHTML = S.pos.map((_, i) => `<div class="j${i === S.p && !S.fini ? ' t' : ''}"><div class="no"><i style="background:${COUL[i]}"></i>${nom(i)}</div><div><big>${S.pts[i]}</big> / ${S.but}</div><div>${'<u></u>'.repeat(S.av[i]) || ''}<s></s> ${S.h[i].length}</div></div>`).join('');
+    S.pos.forEach((p, i) => { const [x, y] = XY(p), g = $('pi' + i); g.style.transform = `translate(${x}px,${y}px)`; g.classList.toggle('actif', i === q); g.classList.toggle('cible', i > 0 && i === sel.d); });
+    const M = []; if (moi()) { const mk = (p, on, z) => { const [x, y] = XY(p); M.push(`<polygon points="${hx(x, y, 9)}" fill="${on ? '#ffd54f' : '#ffd54f44'}" stroke="${z ? '#d63a1e' : '#e0a100'}" stroke-width="1.600"/>`); }; if (act) L.filter(x => x.t === 'va').forEach(x => mk(x.to, sel.to && anEg(sel.to, x.to), anZone(x.to) === 'zone')); else if (S.ph === 'def' && sel.c >= 0) L.filter(x => x.c === sel.c && x.to).forEach(x => mk(x.to, sel.to && anEg(sel.to, x.to), anZone(x.to) === 'zone')); } $('marques').innerHTML = M.join('');
+    const H = S.h[0].slice().sort((a, b) => a - b), util = new Set(S.ph === 'jet' ? H : L.filter(x => x.c >= 0).map(x => x.c)), choisi = c => (sel.cs || []).includes(c) || sel.c === c, gris = moi() && S.ph !== 'jet';
+    $('c').innerHTML = H.map(c => carte(sorte(c), `data-c="${c}"`, (choisi(c) ? 'on ' : '') + (gris && !util.has(c) && !(act && (anAtt(c) || AN_TY[c] === AN_POU)) ? 'gris ' : '') + (neuf.includes(c) ? 'neuf' : ''))).join('') + '<div class="k vide"></div>'.repeat(AN_MAX - H.length);
+    const B = [], b = (t, d, cls = '') => B.push(`<button class="${cls}" data-a="${d}">${t}</button>`);
+    if (ok) b('Continuer', 'ok', 'go'); else if (S.fini) { b('📋 Résultat', 'fin', 'go'); }
+    else if (moi()) {
+        if (S.ph === 'jet') { const n = (sel.cs || []).length; if (n) { b('🗑️ Défausser ' + pl(n, 'carte'), 'jette', 'go'); b('Annuler', 'annule'); } else b('🎲 Lancer le dé', 'de', 'go'); }
+        else if (act) {
+            const a = L.find(x => x.t === 'att' && x.c === sel.c && x.d === sel.d), pc = L.find(x => x.t === 'pousse' && x.d === sel.d && x.c === (sel.c >= 0 ? sel.c : -1));
+            if (sel.c >= 0) { if (a) b(`⚔️ Attaquer ${nom(sel.d)}<small>1 point</small>`, 'att', 'att'); else if (pc && pc.c >= 0) b(`👐 Pousser ${nom(sel.d)}<small>1 point, avec la carte</small>`, 'pousse', 'go'); } else if (sel.to) b('🚶 Avancer<small>1 point</small>', 'va', 'go'); else if (sel.d > 0) { if (pc) b(`👐 Pousser ${nom(sel.d)}<small>2 points</small>`, 'pousse', 'go'); }
+            else { if (L.some(x => x.t === 'pioche')) b('🂠 Piocher<small>1 point</small>', 'pioche', 'go'); if (L.some(x => x.t === 'passe')) b('Passer', 'passe', 'go'); }
+        }
+        else if (S.ph === 'def') { const x = sel.c >= 0 && L.find(y => y.c === sel.c && (!y.to || (sel.to && anEg(sel.to, y.to)))); if (x) b({ pare: '🛡️ Parer', esq: '↷ Esquiver', rec: '← Reculer' }[x.t], 'def', 'def'); else if (!(sel.c >= 0)) b(`Touché !<small>${nom(S.ech.a)} marque ${anVal(S.ech.c)}</small>`, 'prend', 'att'); }
+        else { if (sel.c >= 0) b(`⚔️ Riposter<small>gratuit</small>`, 'rip', 'att'); else b('Pas de riposte', 'non'); }
+    }
+    $('a').innerHTML = B.join('');
+}
+const pts = () => `<span class="pa">${'●'.repeat(S.pa)}${'○'.repeat(Math.max(0, S.pa0 - S.pa))}</span>`;
+function invite() {                                                                                 // ce qu'on attend de moi
+    const s = suite ? suite + ' ' : '', L = coups(); if (!moi()) return;
+    if (S.ph === 'jet') { const n = (sel.cs || []).length; msg(n ? 'Tu peux en jeter plusieurs avant de lancer le dé.' : `${s}<b>À toi.</b> Lance le dé, ou touche d'abord les cartes à défausser.`); return; }
+    if (S.ph === 'def') { const u = L.some(x => x.t !== 'prend'), c = S.ech.c; if (sel.c >= 0) { const x = L.filter(y => y.c === sel.c); msg(x[0].t === 'pare' ? 'Ta parade arrête le coup. Tu pourras riposter.' : `${x.length > 1 && !sel.to ? 'Touche la case où aller.' : x[0].t === 'esq' ? 'Tu changes de case, au contact.' : 'Tu t\'éloignes d\'une case.'}${sel.to && anZone(sel.to) === 'zone' && anZone(S.pos[0]) === 'aire' ? ' <b>⚠️ En zone : une pénalité.</b>' : ''}`, c); } else msg(`${s}<b>${nom(S.ech.a)} ${S.ech.n ? 'riposte' : 't\'attaque'} ${ton(c)} !</b> ${u ? 'Choisis une carte verte, ou encaisse.' : 'Tu n\'as rien pour te défendre.'}`, c); return; }
+    if (S.ph === 'rip') { msg(sel.c >= 0 ? `Riposte ${ton(sel.c)} : ${pl(anVal(sel.c), 'touche')} s'il ne l'arrête pas.` : `${s}<b>Tu peux riposter</b> avec une attaque, sans dépenser de point.`, sel.c >= 0 ? sel.c : null); return; }
+    const P = pts(), VO = voisins(); if (sel.c >= 0) { const a = anAtt(sel.c); if (anZone(S.pos[0]) === 'zone' && a) msg(`${P} On n'attaque pas depuis la zone : reviens d'abord dans l'aire claire.`, null, true); else if (!VO.length) msg(`${P} Il faut être au contact d'un adversaire. Avance d'abord.`, null, true); else if (!sel.d) msg(`${P} Touche l'adversaire visé.`); else msg(a ? `${P} Attaque ${ton(sel.c)} de ${nom(sel.d)} : ${pl(anVal(sel.c), 'touche')}.` : anPeutPousser(S, 0, sel.d) ? `${P} Tu pousses ${nom(sel.d)} d'une case.${pouZone(sel.d)}` : `${P} La case derrière ${nom(sel.d)} est occupée.`); return; }
+    if (sel.to) { const z = anZone(sel.to) === 'zone'; msg(`${P} ${z ? (S.pa === 1 ? '<b>⚠️ En zone à la fin de ton tour : une pénalité.</b>' : '⚠️ C\'est la zone : il faudra en revenir avant la fin de ton tour.') : 'Avancer sur cette case.'}`); return; }
+    if (sel.d > 0) { msg(!anPeutPousser(S, 0, sel.d) ? `${P} La case derrière ${nom(sel.d)} est occupée : impossible de pousser.` : S.pa < 2 ? `${P} Pousser sans carte demande 2 points.` : `${P} Tu prends sa place, il recule d'une case.${pouZone(sel.d)}`); return; }
+    msg(`${s}${P} ${anZone(S.pos[0]) === 'zone' ? '<b>Tu es en zone : reviens dans l\'aire claire.</b>' : VO.length ? 'Attaque, pousse, avance ou pioche.' : 'Avance (cases jaunes) ou pioche.'}`);
+}
+const pouZone = d => { const z = anZone(anDerr(S.pos[0], S.pos[d])); return z === 'dehors' ? ' <b>Il sort : deux pénalités !</b>' : z === 'zone' && anZone(S.pos[d]) === 'aire' ? ' <b>Il entre en zone : une pénalité !</b>' : ''; };
+// --- Raconter ce qui s'est passé ---
+function dit(e) {
+    const J = nom(e.j), m = e.j === 0, D = e.d === undefined ? '' : e.d === 0 ? 't\'' : '', Dn = e.d === undefined ? '' : nom(e.d);
+    switch (e.e) {
+        case 'jette': return `${m ? 'Tu défausses' : J + ' défausse'} ${pl(e.cs.length, 'carte')}.`; case 'de': return `🎲 <b>${e.v}</b> : ${m ? 'tu as' : J + ' a'} ${pl(e.v, 'point')} et pioche${m ? 's' : ''} ${pl(e.n, 'carte')}.`; case 'va': return `${m ? 'Tu avances' : J + ' se déplace'}.`; case 'pioche': return `${m ? 'Tu pioches' : J + ' pioche'} une carte.`; case 'passe': return `${m ? 'Tu passes' : J + ' passe'}.`;
+        case 'pousse': return `👐 ${m ? 'Tu pousses ' + Dn : e.d ? `${J} pousse ${Dn}` : `<b>${J} te pousse</b>`} d'une case.`; case 'dehors': return e.d ? `<b>${Dn} sort du plateau !</b>` : '<b>Tu sors du plateau !</b>'; case 'deux': return `Tout le monde se replace${e.n ? `, ${m ? 'tu pioches' : J + ' pioche'} ${pl(e.n, 'carte')}` : ''}.`; case 'avert': return `🟥 ${m ? 'Tu prends' : J + ' prend'} un avertissement (${e.n} sur 2).`; case 'perd': return `🟥 ${m ? 'Tu perds' : J + ' perd'} ${e.n ? 'un point' : 'un point… mais n\'en a pas'}.`.replace('Tu perds un point… mais n\'en a pas', 'Pénalité, mais tu n\'as pas de point à perdre'); case 'reste': return `${m ? 'Tu finis' : J + ' finit'} en zone.`;
+        case 'att': return `⚔️ ${m ? `Tu attaques ${Dn}` : e.d ? `${J} attaque ${Dn}` : `${J} t'attaque`} ${ton(e.c)}.`; case 'rip': return `⚔️ ${m ? 'Tu ripostes' : J + ' riposte'} ${ton(e.c)}.`; case 'touche': return `<b>${m ? `Touché ! Tu marques ${e.v}` : e.d ? `${J} touche ${Dn} et marque ${e.v}` : `${J} te touche et marque ${e.v}`}.</b>`; case 'pare': return `🛡️ ${m ? 'Tu pares' : J + ' pare'}.`; case 'esq': return `↷ ${m ? 'Tu esquives' : J + ' esquive'}.`; case 'rec': return `← ${m ? 'Tu recules' : J + ' recule'}.`; case 'non': return m ? '' : `${J} ne riposte pas.`; default: return '';
+    }
+}
+const sauve = () => { if (S && !(T && !T.sauve)) ecrit('partie', S.fini ? null : { S, O }); };
+async function joue(x) {
+    const g = gen, avant = S.h[0].slice(), ev = anJoue(S, x, rnd); if (!ev) { msg('Ce coup n\'est pas possible.', null, true); return; } if (T && T.vu) T.vu(S, x, ev);
+    busy = true; sel = {}; neuf = S.h[0].filter(c => !avant.includes(c)); sauve(); const E = ev.filter(e => e.e !== 'tour' && e.e !== 'fin'), t = E.map(dit).filter(Boolean).join(' '), der = E.filter(e => e.c >= 0).pop(); if (t) { log.push(t); if (log.length > 40) log.shift(); } rendu(); msg(t, der ? der.c : null); suite = S.ph === 'def' && anQui(S) === 0 ? E.filter(e => e.e !== 'att' && e.e !== 'rip').map(dit).filter(Boolean).join(' ') || (S.ech.n ? '🛡️ Il pare.' : '') : t;
+    const humain = x.j0, choc = E.some(e => (e.e === 'pousse' && e.d === 0) || (['avert', 'perd'].includes(e.e) && e.j === 0)); if (S.fini) { await dors(1500); if (g === gen) finir(); return; }
+    if (choc && !(T && T.auto)) { await new Promise(r => { ok = r; rendu(); }); suite = ''; } else if (anQui(S) !== 0 || S.ph === 'jet') await dors(V() * (humain ? (E.some(e => ['att', 'rip'].includes(e.e)) ? .7 : .45) : E.some(e => ['touche', 'pare', 'esq', 'rec', 'pousse', 'avert', 'perd'].includes(e.e)) ? 1.35 : E.some(e => e.e === 'att' || e.e === 'rip') ? 1 : .6)); else if (!humain) await dors(V() * .35);
+    if (g === gen) tour();
+}
+async function tour() {
+    const g = gen; if (S.fini) return finir(); if (anQui(S) === 0 && !(T && T.auto)) { busy = false; if (S.ph === 'act') { const v = voisins(); if (S.pa === S.pa0) suite = suite && S.pa0 && S.rang < S.n ? 'Premier tour, sans dé.' : suite; } rendu(); invite(); return; }
+    busy = true; rendu(); await dors(60); if (g !== gen) return; joue(anAi(S, anQui(S) === 0 ? 2 : O.niv, rnd));
+}
+function finir() {
+    busy = true; rendu(); const g = S.w === 0, st = lit('stats', { p: 0, g: 0 }); if (!S.vu) { S.vu = 1; if (!T) { st.p++; if (g) st.g++; ecrit('stats', st); } ecrit('partie', null); if (T && T.fin) T.fin(S); if (T && T.auto) return; } msg(g ? '🏆 Tu gagnes le combat !' : `${nom(S.w)} gagne le combat.`);
+    const R = S.pts.map((p, j) => [p, j]).sort((a, b) => (b[1] === S.w) - (a[1] === S.w) || b[0] - a[0]);
+    fen(`<div class="tr">${g ? '🏆' : '🤺'}</div><h2>${g ? 'Tu gagnes le combat !' : nom(S.w) + ' gagne le combat'}</h2><table>${R.map(([p, j]) => `<tr${j === S.w ? ' class="ga"' : ''}><td><i style="background:${COUL[j]}"></i>${nom(j)}</td><td><b>${pl(p, 'touche')}</b></td><td>${'<u></u>'.repeat(S.av[j])}</td></tr>`).join('')}</table><p>${S.tour} tours.${st.p ? ` Tu as gagné ${st.g} combat${st.g > 1 ? 's' : ''} sur ${st.p}.` : ''}</p>`, [['Nouveau combat', () => lance()], ['Réglages', accueil], ['Voir le plateau', () => { }]]);
+}
+// --- Fenêtres ---
+let boutons = []; function fen(h, B) { boutons = B; $('f').innerHTML = `<div class="bo">${h}<div class="bs">${B.map((b, i) => `<button data-f="${i}" class="${i ? '' : 'go'}">${b[0]}</button>`).join('')}</div></div>`; $('f').classList.add('v'); $('f').firstChild.scrollTop = 0; }
+const ferme = () => $('f').classList.remove('v');
+function lance() { gen++; ok = null; sel = {}; log = []; suite = ''; neuf = []; S = anNouvelle(O, rnd); plateau(); busy = true; rendu(); sauve(); const g = gen; msg(`${S.des[0].map(([j, v]) => `${nom(j)} 🎲 ${v}`).join(', ')}${S.des.length > 1 ? ' (égalité, relancé)' : ''}. Le plus petit commence : <b>${nom(S.p)}</b>.`); log.push($('m').innerHTML); dors(V() * 1.7).then(() => { if (g === gen) tour(); }); }
+function accueil() {
+    gen++; ok = null; const p = lit('partie', null), r = (t, c, L) => `<div class="re"><b>${t}</b><div>${L.map(([v, l]) => `<button data-r="${c}" data-v="${v}" class="${O[c] === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`;
+    fen(`<h2 class="ti">ANTAGONE</h2><p class="sti">Combat de canne loyal</p><p style="text-align:center">Un jeu créé par <b>Frédéric Aurin</b></p>${r('Joueurs', 'n', [[2, '2'], [3, '3'], [4, '4']])}${r('Touches pour gagner', 'but', [[6, '6'], [9, '9'], [12, '12']])}${r('Les ordinateurs', 'niv', [[1, 'Faciles'], [2, 'Forts']])}${r('Vitesse', 'vit', [[1, 'Lente'], [2, 'Normale'], [3, 'Rapide']])}<div class="re"><b>Ton nom</b><input id="nom" maxlength="9" placeholder="Toi" value="${O.nom.replace(/[<>"&]/g, '')}"></div>`, [['En garde !', () => { lance(); }]].concat(p && p.S ? [['Reprendre le combat', () => { S = p.S; O = p.O; log = []; suite = ''; sel = {}; plateau(); tour(); }]] : [], [['Règles', () => { regles(accueil); }]]));
+}
+function regles(ret) {
+    fen(`<h2>Règles d'Antagone</h2><p><small>Combat de canne loyal. Jeu créé par Frédéric Aurin.</small></p>
+<h3>But</h3><p>Être le premier à <b>${O.but} touches</b>, avec au moins <b>2 touches d'avance</b> sur le deuxième.</p>
+<h3>Ton tour</h3><ol><li>Tu peux <b>défausser</b> des cartes, seulement avant le dé.</li><li>Tu <b>lances le dé</b> : il donne tes points d'action et les cartes à piocher.<table class="di"><tr><td>Dé et points</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Cartes piochées</td><td>4</td><td>3</td><td>2</td><td>1</td><td>1</td><td>1</td></tr></table></li><li>Tu dépenses <b>tous</b> tes points : avancer 1, attaquer 1, piocher 1, pousser 2 (ou 1 avec la carte Pousser).</li></ol><p>Au premier tour, pas de dé ni de défausse : chacun reçoit ${{ 2: '3 puis 5', 3: '3, 4 puis 5', 4: '2, 3, 4 puis 5' }[O.n]} points, dans l'ordre du jeu. On a 2 cartes au départ, 8 au plus.</p>
+<h3>Attaquer</h3><p>Il faut être au contact et jouer une carte rouge. Sans défense, tu marques 1 touche, ou 2 avec certaines « Dessus tête ». L'adversaire peut répondre, sans point d'action :</p><ul><li><b>Parade</b> : seulement celle de la partie visée. Il peut ensuite <b>riposter</b> avec une attaque, et toi te défendre à ton tour, et ainsi de suite.</li><li><b>Esquive</b> : il change de case en restant à ton contact.</li><li><b>Recul</b> : il s'éloigne d'une case, tout droit.</li></ul>
+<h3>Pousser</h3><p>Tu prends la place de l'adversaire, qui recule d'une case tout droit. Impossible si la case derrière lui est occupée.</p>
+<h3>Le plateau</h3><ul><li><b>L'aire de combat</b>, au centre, en clair.</li><li><b>La zone</b>, en bleu clair : on n'y attaque pas. Celui qui y entre en se défendant (esquive, recul) ou parce qu'on le pousse prend <b>aussitôt une pénalité</b>. À ton tour, tu peux y avancer, mais si tu y finis, c'est une pénalité.</li><li><b>L'extérieur</b>, en bleu foncé : on n'y va que poussé. Celui qui sort prend <b>deux pénalités</b>, celui qui l'a poussé pioche deux cartes, tout le monde se replace et le tour continue.</li></ul>
+<h3>Les pénalités</h3><p>Les deux premières sont des avertissements <u></u>. Ensuite, chacune fait perdre un point (jamais sous zéro).</p>
+<h3>Sur cet écran</h3><ul><li>Touche une case jaune, un adversaire ou une carte, puis le <b>bouton</b>. Retoucher annule.</li><li>Le bonhomme des cartes est vu <b>de dos</b> : sa gauche est à gauche.</li><li>En haut, pour chacun : ses touches, ses avertissements et son nombre de cartes.</li><li><b>ℹ️</b> : les cartes déjà jouées, et ce qui vient de se passer. <b>💡</b> : un conseil.</li></ul>
+<h3>Conseils</h3><ul><li>Commence par piocher : on se bat mieux avec beaucoup de cartes.</li><li>Garde toujours une esquive, un recul ou une parade « dessus tête ».</li><li>Attaque sans relâche un adversaire qui n'a presque plus de cartes.</li><li>Tiens le centre, surtout si tu mènes.</li></ul>`, [['Fermer', ret || (() => { })]]);
+}
+function infos() {
+    const n = i => S.def.filter(c => AN_TY[c] === i).length; const G = (h, f) => `<h3>${h}</h3><div class="g">${AN_K.map((k, i) => (f(k) ? `<div>${carte(k, 'disabled')}<div class="n">${n(i)} / ${k[3]}</div></div>` : '')).join('')}</div>`;
+    fen(`<h2>Où en est-on ?</h2><p>Tour ${S.tour}. Il reste ${pl(S.pio.length, 'carte')} dans la pioche, ${S.def.length} dans la défausse.</p><h3>Ce qui vient de se passer</h3>${log.slice(-7).reverse().map(t => `<p class="lo">${t}</p>`).join('')}<h3>Cartes passées / en tout</h3><p><small>Depuis le dernier mélange. La défausse est visible de tous.</small></p>${G('Attaques', k => k[0] === 'a')}${G('Défenses', k => k[0] === 'd')}${G('Pousser', k => k[0] === 'x')}`, [['Fermer', () => { }]]);
+}
+function conseil() {
+    if (!moi()) return; const x = anAi(S, 2); sel = {}; let t; if (x.t === 'jette') { sel.cs = x.cs; t = 'Ta main est pleine : défausse cette carte pour pouvoir piocher.'; } else if (x.t === 'de') t = 'Lance le dé, garde toutes tes cartes.'; else { if (x.c >= 0) sel.c = x.c; if (x.d > 0) sel.d = x.d; if (x.to) sel.to = x.to; t = { va: 'Va sur cette case.', att: `Attaque ${nom(x.d)} ${x.c >= 0 ? ton(x.c) : ''}.`, pousse: `Pousse ${nom(x.d)}.`, pioche: 'Pioche : il te faut des cartes.', passe: 'Tu ne peux que passer.', pare: 'Pare, tu pourras peut-être riposter.', esq: 'Esquive vers cette case.', rec: 'Recule.', prend: 'Encaisse, et garde tes cartes.', rip: x.c >= 0 ? `Riposte ${ton(x.c)}.` : '', non: 'Ne riposte pas, garde tes attaques.' }[x.t]; }
+    if (x.t === 'prend' && anCoups(S).length === 1) t = 'Tu n\'as rien pour te défendre : encaisse.'; rendu(); msg('💡 ' + t, S.ph === 'def' ? S.ech.c : x.c >= 0 ? x.c : null);
+}
+document.addEventListener('click', e => {
+    const b = e.target.closest('button'), f = b && b.dataset; if (b && f.f !== undefined) { const n = $('nom'); if (n) { O.nom = n.value.trim().replace(/[<>"&]/g, ''); ecrit('reglages', O); } ferme(); boutons[+f.f][1](); return; }
+    if (b && f.r) { O[f.r] = +f.v; O.nom = $('nom').value.trim().replace(/[<>"&]/g, ''); ecrit('reglages', O); accueil(); return; } if (b && b.id === 'b0') { accueil(); return; } if (b && b.id === 'b1' && S) { infos(); return; } if (b && b.id === 'b2') { conseil(); return; } if (b && b.id === 'b3') { regles(); return; }
+    if (!S) return; if (b && f.a === 'ok') { const r = ok; ok = null; rendu(); r(); return; } if (b && f.a === 'fin') { finir(); return; } if (!moi()) return; const J = x => { x.j0 = 1; joue(x); }, L = coups();
+    if (b && f.a) { const a = f.a; if (a === 'annule') { sel = {}; rendu(); invite(); } else if (a === 'jette') { suite = ''; J({ t: 'jette', cs: sel.cs }); } else if (a === 'def') J(L.find(y => y.c === sel.c && (!y.to || anEg(sel.to, y.to)))); else if (a === 'att') J({ t: 'att', c: sel.c, d: sel.d }); else if (a === 'pousse') J({ t: 'pousse', d: sel.d, c: sel.c >= 0 ? sel.c : -1 }); else if (a === 'va') J({ t: 'va', to: sel.to }); else if (a === 'rip') J({ t: 'rip', c: sel.c }); else J({ t: a }); return; }
+    if (b && f.c !== undefined) { const c = +f.c; neuf = []; if (S.ph === 'jet') { const t = sel.cs || []; sel = { cs: t.includes(c) ? t.filter(x => x !== c) : t.concat(c) }; } else { const pose = S.ph === 'act' ? anAtt(c) || AN_TY[c] === AN_POU : L.some(x => x.c === c); if (!pose) { sel = {}; rendu(); msg(S.ph === 'act' ? 'Les cartes vertes servent quand on t\'attaque.' : S.ph === 'rip' ? 'On riposte avec une carte rouge.' : sorte(c)[2] === 'P' ? `Cette parade n'arrête pas un coup ${ton(S.ech.c)}.` : sorte(c)[0] === 'd' ? 'Pas de case libre pour cette carte.' : 'Il faut une carte verte pour te défendre.', null, true); return; } if (sel.c === c) sel = {}; else { const d = sel.d; sel = { c }; if (S.ph === 'act') { const v = voisins(); sel.d = d && v.includes(d) ? d : v.length === 1 ? v[0] : undefined; } else { const x = L.filter(y => y.c === c); if (x.length === 1 && x[0].to) sel.to = x[0].to; } } } suite = ''; rendu(); invite(); return; }
+    const g = e.target.closest('.pion'), po = e.target.closest('polygon[data-q]'); if (S.ph === 'jet' || (!g && !po)) return; suite = '';
+    if (g && S.ph === 'act') { const d = +g.dataset.j; if (!d) return; if (!voisins().includes(d)) { sel = {}; rendu(); msg(`${nom(d)} est trop loin : il faut être sur une case voisine.`, null, true); return; } sel = sel.c >= 0 ? { c: sel.c, d } : sel.d === d ? {} : { d }; rendu(); invite(); return; }
+    if (po) { const to = [+po.dataset.q, +po.dataset.r], x = L.find(y => y.to && anEg(y.to, to) && (S.ph === 'act' || y.c === sel.c)); if (!x) { if (S.ph === 'act') { sel = {}; rendu(); msg(anZone(to) === 'dehors' ? 'On ne sort du plateau que si on est poussé.' : anEg(to, S.pos[0]) ? 'Tu es ici.' : 'Trop loin : une seule case à la fois.', null, true); } return; } sel = S.ph === 'act' ? (sel.to && anEg(sel.to, to) ? {} : { to }) : { c: sel.c, to }; rendu(); invite(); }
+});
+if (T) { Object.assign(O, T.O || {}); lance(); } else accueil();
+// Appli installable : seulement sur un site https (ou localhost), pas depuis un fichier ouvert sur le disque
+if (location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.json'; document.head.appendChild(l); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { }); }
+</script></body></html>
